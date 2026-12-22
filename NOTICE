@@ -1,0 +1,30 @@
+Kazehaya — Unofficial macOS GUI / menu-bar client for tsubasa UDP tunnel & VPN
+Copyright (c) 2026 luka515 (https://github.com/luka515/Kazehaya)
+
+===============================================================================
+Third-Party & Upstream Notices
+===============================================================================
+
+ Kazehaya interacts with (and when packaged with bundled cores, distributes)
+ binaries from the following upstream projects by AFK-in-RL:
+
+1. tsubasa
+   Repository: https://github.com/AFK-in-RL/tsubasa
+   License: PolyForm Noncommercial License 1.0.0
+   License URL: https://polyformproject.org/licenses/noncommercial/1.0.0/
+   Required Notice: Copyright AFK-in-RL (https://github.com/AFK-in-RL/tsubasa),
+   licensed under the PolyForm Noncommercial License 1.0.0.
+
+2. yamabiko
+   Repository: https://github.com/AFK-in-RL/yamabiko
+   License: PolyForm Noncommercial License 1.0.0
+   License URL: https://polyformproject.org/licenses/noncommercial/1.0.0/
+   Required Notice: Copyright AFK-in-RL (https://github.com/AFK-in-RL/yamabiko),
+   licensed under the PolyForm Noncommercial License 1.0.0.
+
+Noncommercial Restriction Summary:
+Any distribution or use that includes `tsubasa` or `yamabiko` executables is
+governed by the PolyForm Noncommercial License 1.0.0. Personal study, research,
+experimentation, educational, charitable, and noncommercial personal use are
+permitted free of charge. Any commercial use requires separate permission from
+the upstream author (AFK-in-RL).
