@@ -1,0 +1,79 @@
+name: Release macOS App
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      bundle_cores:
+        description: "Bundle upstream yamabiko & tsubasa darwin-arm64 binaries in .app"
+        required: false
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+
+permissions:
+  contents: write
+
+jobs:
+  package-release:
+    name: Package Ad-hoc Signed macOS App
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine release version
+        id: meta
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VER="${GITHUB_REF#refs/tags/v}"
+          else
+            VER="0.1.0-dev"
+          fi
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+
+      - name: Run unit tests
+        run: swift test
+
+      - name: Download & verify upstream darwin-arm64 cores
+        if: ${{ github.event.inputs.bundle_cores != 'false' }}
+        run: |
+          chmod +x scripts/download-cores.sh
+          ./scripts/download-cores.sh --arch arm64
+
+      - name: Build Kazehaya.app, Ad-hoc Codesign, ZIP & DMG
+        run: |
+          chmod +x scripts/package-macos.sh
+          ./scripts/package-macos.sh --version "${{ steps.meta.outputs.version }}"
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Kazehaya-*-macos-*.zip
+            dist/Kazehaya-*-macos-*.dmg
+            dist/SHA256SUMS.txt
+          body: |
+            ## Kazehaya v${{ steps.meta.outputs.version }}
+
+            适配上游协议代际：**`tsubasa` / `yamabiko` Generation `300` (`v300.07` / `v301.01`)**
+
+            ### 首次安装必读（未购买 Apple 付费公证证书说明）
+            本项目使用 macOS 本地 **Ad-hoc 签名**打包，未经过 Apple 付费开发者公证（Notarization）。
+            将 `Kazehaya.app` 拖入 `/Applications`（应用程序）后，首次打开若提示**“无法验证开发者”**或**“已损坏，无法打开”**，请打开「终端 (Terminal)」执行以下一行命令移除下载隔离标记：
+
+            ```bash
+            xattr -dr com.apple.quarantine "/Applications/Kazehaya.app"
+            ```
+
+            ### 校验安装包完整性
+            ```bash
+            shasum -a 256 -c SHA256SUMS.txt
+            ```
+
+            > **非商用许可提示**：上游核心（`tsubasa` / `yamabiko`）遵循 **PolyForm Noncommercial License 1.0.0**，仅供个人与非商业用途免费使用。

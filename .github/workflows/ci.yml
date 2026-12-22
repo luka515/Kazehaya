@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    name: Build & Test (macOS)
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Swift toolchain version
+        run: swift --version
+
+      - name: Run unit tests
+        run: swift test --parallel
+
+      - name: Build release binary & verify Ad-hoc app bundle
+        run: |
+          chmod +x scripts/package-macos.sh
+          ./scripts/package-macos.sh --version "0.1.0-ci" --skip-dmg

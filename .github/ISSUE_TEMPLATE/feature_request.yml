@@ -1,0 +1,17 @@
+name: 功能建议 / Feature Request
+description: 提出关于 macOS 菜单栏交互、分流可视化或 tsubasa 新特性的建议
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: 需求背景
+      placeholder: 你希望解决什么使用痛点？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的交互或功能设计
+    validations:
+      required: true

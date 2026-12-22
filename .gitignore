@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Swift Package Manager & Xcode
+.build/
+.swiftpm/
+Packages/
+DerivedData/
+*.xcodeproj/project.xcworkspace/
+*.xcodeproj/xcuserdata/
+xcuserdata/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Packaging & Release Artifacts
+build/
+dist/
+*.app/
+*.dmg
+*.zip
+SHA256SUMS*
+
+# Downloaded Core Binaries (fetched via scripts/download-cores.sh or in-app)
+Resources/cores/
+cores/
+
+# Local Secrets & Test Configurations (NEVER COMMIT)
+.env
+*.local.toml
+yamabiko.toml
+config.local.json

@@ -1,0 +1,35 @@
+name: Bug 反馈 / Bug Report
+description: 报告 Kazehaya 界面、代理配置或内核进程管理中的问题
+labels: ["bug"]
+body:
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS 版本与芯片架构
+      placeholder: 例如 macOS 15.4 Sequoia (Apple M3 / arm64)
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Kazehaya 与上游内核版本
+      placeholder: 例如 Kazehaya v0.1.0 / yamabiko 300.07 / tsubasa 301.01
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 运行模式
+      options:
+        - 系统代理模式 (SOCKS5/HTTP, 免 root)
+        - TUN 全局网卡模式 (utun)
+        - UDP 隧道端口映射模式 (tsubasa-client)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤与现象描述
+      description: 请勿在日志中粘贴真实的服务器 IP 或 TSUBASA_PASSWORD！
+    validations:
+      required: true
